@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIToolsHub - The Future of AI Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ffff; /* Neon Cyan */
+            --secondary-color: #ff00ff; /* Neon Magenta */
+            --dark-bg: #0a0a1a;
+            --card-bg: rgba(20, 20, 40, 0.6);
+            --text-color: #f0f0f0;
+            --text-muted: #a0a0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        
+        #starfield-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Place it behind all other content */
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 26, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .search-container {
+            position: relative; /* Added for suggestion box positioning */
+            display: flex;
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid var(--primary-color);
+            border-radius: 50px;
+            background: var(--card-bg);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .search-container:focus-within {
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.5);
+        }
+
+        #main-search {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            padding: 1rem 1.5rem;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            border-radius: 50px 0 0 50px;
+        }
+
+        .search-btn {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0 2rem;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        /* --- Suggestions Box --- */
+        .suggestions-box {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 101;
+            text-align: left;
+        }
+
+        .suggestion-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .suggestion-item:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+        }
+        
+        .suggestion-item:not(:last-child) {
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+
+        /* --- Tool Showcase Section --- */
+        .tool-showcase {
+            padding: 2rem 5%;
+        }
+
+        .tool-showcase h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Categories Section --- */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category-card.active, .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+            border-color: rgba(255, 0, 255, 0.5);
+        }
+        
+        .category-card svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            fill: var(--primary-color);
+        }
+        
+        .category-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* --- Tools Grid --- */
+        #tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .tool-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            object-fit: cover;
+            background-color: var(--dark-bg);
+        }
+
+        .tool-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1; /* Pushes button to the bottom */
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            color: var(--dark-bg);
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* --- Download Modal Styling --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--primary-color);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+
+
+        #tool-name-download {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 0.5s ease-out;
+        }
+
+        #download-status {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .close-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            #tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starfield-background"></canvas>
+
+    <header>
+        <nav>
+            <div class="logo">AIToolsHub</div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section with Search Bar -->
+        <section class="hero">
+            <h1>Discover the Perfect AI for Any Task</h1>
+            <p class="subtitle">Your universal gateway to the world of artificial intelligence.</p>
+            <div class="search-container">
+                <input type="text" id="main-search" placeholder="Describe your need... e.g., 'image generation from text'">
+                <button id="search-btn" class="search-btn">Search</button>
+                <div id="suggestions-box" class="suggestions-box"></div>
+            </div>
+        </section>
+
+        <!-- Dynamic Tool Sections -->
+        <section class="tool-showcase">
+            <h2>📂 Categories</h2>
+            <div id="category-grid" class="category-grid">
+                <!-- Categories will be dynamically inserted here -->
+            </div>
+
+            <h2>🤖 AI Tools</h2>
+            <div id="tools-grid">
+                 <!-- AI Tools will be dynamically inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Downloading...</h3>
+            <p id="tool-name-download"></p>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+            <p id="download-status">Initializing...</p>
+            <button id="close-modal" class="close-btn">Close</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 AIToolsHub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- REALISTIC STARFIELD BACKGROUND ANIMATION ---
+            const canvas = document.getElementById('starfield-background');
+            const ctx = canvas.getContext('2d');
+
+            let stars = [];
+            let shootingStars = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                stars = [];
+                shootingStars = [];
+                for (let i = 0; i < 150; i++) stars.push(new Star(null, null, Math.random() * 1 + 0.5, 0.2)); 
+                for (let i = 0; i < 100; i++) stars.push(new Star(null, null, Math.random() * 1.5 + 0.7, 0.5));
+                for (let i = 0; i < 50; i++) stars.push(new Star(null, null, Math.random() * 2 + 1, 0.8));
+            }
+
+            class Star {
+                constructor(x, y, radius, speed) {
+                    this.x = x || Math.random() * canvas.width;
+                    this.y = y || Math.random() * canvas.height;
+                    this.radius = radius;
+                    this.speed = speed;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                    this.twinkleSpeed = Math.random() * 0.05;
+                    this.twinkleDirection = 1;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.fill();
+                }
+
+                update() {
+                    this.x += this.speed;
+                    if (this.x > canvas.width + this.radius) {
+                        this.x = -this.radius;
+                        this.y = Math.random() * canvas.height;
+                    }
+                    if (this.opacity > 0.8 || this.opacity < 0.2) this.twinkleDirection *= -1;
+                    this.opacity += this.twinkleSpeed * this.twinkleDirection;
+                }
+            }
+            
+            class ShootingStar {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height / 2;
+                    this.len = Math.random() * 80 + 10;
+                    this.speed = Math.random() * 10 + 6;
+                    this.size = Math.random() * 1 + 0.1;
+                    this.opacity = 1;
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    const grad = ctx.createLinearGradient(this.x, this.y, this.x - this.len, this.y);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${this.opacity})`);
+                    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = this.size;
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x - this.len, this.y);
+                    ctx.stroke();
+                }
+                
+                update() {
+                    this.x += this.speed;
+                    this.opacity -= 0.02;
+                }
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(star => { star.draw(); star.update(); });
+                shootingStars.forEach((star, index) => {
+                    star.draw();
+                    star.update();
+                    if(star.opacity <= 0) shootingStars.splice(index, 1);
+                });
+                if (Math.random() > 0.995 && shootingStars.length < 3) shootingStars.push(new ShootingStar());
+                requestAnimationFrame(animate);
+            }
+            
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animate();
+
+            // --- CATEGORIES & UI ELEMENTS ---
+            const categories = [
+                { name: 'Show All', logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>` },
+                { name: 'Image Generation', logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM17 11l-2.5-3.15L11 12.51 8.5 9.5 5 14h14v-3z"/></svg>` },
+                { name: 'Code Assistant', logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>` },
+                { name: 'Content Writing', logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>` },
+                { name: 'Audio Tools', logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/></svg>` },
+                { name: 'Data Analysis', logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14h-2v-4h2v4zm-4 0H8v-2h2v2zm0-4H8V9h2v4zm4-2h-2V9h2v2zm4 2h-2v-4h2v4z"/></svg>` }
+            ];
+
+            const categoryGrid = document.getElementById('category-grid');
+            const toolsGrid = document.getElementById('tools-grid');
+            const searchInput = document.getElementById('main-search');
+            const suggestionsBox = document.getElementById('suggestions-box');
+            const searchBtn = document.getElementById('search-btn');
+            let allToolsCache = []; // Cache for storing fetched tools
+
+            // --- FUNCTION TO POPULATE TOOLS FROM YOUR LIVE BACKEND ---
+            async function populateTools(filter = 'Show All', searchTerm = '') {
+                toolsGrid.innerHTML = `<p style="color: var(--text-muted);">Loading tools from the universe...</p>`;
+                
+                try {
+                    // Fetch data only if the cache is empty
+                    if (allToolsCache.length === 0) {
+                        const response = await fetch('/api/tools');
+                        if (!response.ok) throw new Error(`Network response was not ok: ${response.statusText}`);
+                        allToolsCache = await response.json();
+                    }
+
+                    let filteredTools = allToolsCache;
+
+                    // Filter by category first
+                    if (filter !== 'Show All') {
+                        filteredTools = filteredTools.filter(tool => tool.type === filter);
+                    }
+
+                    // Then filter by search term
+                    if (searchTerm) {
+                        const lowerCaseSearchTerm = searchTerm.toLowerCase();
+                        filteredTools = filteredTools.filter(tool => 
+                            tool.name.toLowerCase().includes(lowerCaseSearchTerm) ||
+                            tool.description.toLowerCase().includes(lowerCaseSearchTerm)
+                        );
+                    }
+                    
+                    toolsGrid.innerHTML = ''; // Clear loading message
+
+                    if (filteredTools.length === 0) {
+                        toolsGrid.innerHTML = `<p style="color: var(--text-muted);">No tools found.</p>`;
+                        return;
+                    }
+
+                    filteredTools.forEach(tool => {
+                        const toolCardHTML = `
+                            <div class="tool-card">
+                                <img src="${tool.logo}" alt="${tool.name} Logo" onerror="this.onerror=null;this.src='https://placehold.co/60x60/0a0a1a/ffffff?text=Error';">
+                                <h3>${tool.name}</h3>
+                                <p>${tool.description}</p>
+                                <button class="download-btn" data-tool-name="${tool.name}">Download</button>
+                            </div>
+                        `;
+                        toolsGrid.innerHTML += toolCardHTML;
+                    });
+
+                } catch (error) {
+                    toolsGrid.innerHTML = `<p style="color: var(--text-muted);">Could not connect to the tools database. Please try again later.</p>`;
+                    console.error('Failed to fetch tools:', error);
+                }
+            }
+
+            // --- FUNCTION TO POPULATE CATEGORIES ---
+            function populateCategories() {
+                categoryGrid.innerHTML = '';
+                categories.forEach(category => {
+                    const categoryCardHTML = `
+                        <div class="category-card" data-category="${category.name}">
+                            ${category.logo}
+                            <h3>${category.name}</h3>
+                        </div>`;
+                    categoryGrid.innerHTML += categoryCardHTML;
+                });
+            }
+
+            // --- CATEGORY FILTERING LOGIC ---
+            categoryGrid.addEventListener('click', function(event){
+                const card = event.target.closest('.category-card');
+                if (card) {
+                    const categoryName = card.dataset.category;
+                    document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    searchInput.value = ''; // Clear search when category changes
+                    populateTools(categoryName);
+                }
+            });
+
+            // --- SEARCH AND SUGGESTION LOGIC ---
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.toLowerCase();
+                suggestionsBox.innerHTML = '';
+
+                if (query.length < 2 || allToolsCache.length === 0) {
+                    suggestionsBox.style.display = 'none';
+                    return;
+                }
+
+                const suggestions = new Set();
+                allToolsCache.forEach(tool => {
+                    if (tool.name.toLowerCase().includes(query)) suggestions.add(tool.name);
+                });
+
+                if (suggestions.size > 0) {
+                    suggestions.forEach(suggestion => {
+                        const item = document.createElement('div');
+                        item.classList.add('suggestion-item');
+                        item.textContent = suggestion;
+                        item.addEventListener('click', () => {
+                            searchInput.value = suggestion;
+                            suggestionsBox.style.display = 'none';
+                            populateTools('Show All', suggestion);
+                            document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                        });
+                        suggestionsBox.appendChild(item);
+                    });
+                    suggestionsBox.style.display = 'block';
+                } else {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+            
+            searchBtn.addEventListener('click', () => {
+                const searchTerm = searchInput.value;
+                populateTools('Show All', searchTerm);
+                suggestionsBox.style.display = 'none';
+                document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.search-container')) {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+
+            // --- DOWNLOAD MODAL LOGIC ---
+            const downloadModal = document.getElementById('download-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const toolNameDownload = document.getElementById('tool-name-download');
+            const progressBar = document.querySelector('.progress-bar');
+            const downloadStatus = document.getElementById('download-status');
+            let downloadInterval;
+
+            function showDownloadModal(toolName) {
+                toolNameDownload.textContent = toolName;
+                downloadModal.classList.add('visible');
+                progressBar.style.width = '0%';
+                downloadStatus.textContent = 'Initializing...';
+                if(downloadInterval) clearInterval(downloadInterval);
+                let progress = 0;
+                downloadInterval = setInterval(() => {
+                    progress += Math.random() * 10;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(downloadInterval);
+                        downloadStatus.textContent = 'Download Complete! ✅';
+                    }
+                    progressBar.style.width = progress + '%';
+                    if (progress < 100) {
+                        downloadStatus.textContent = `Downloading... ${Math.round(progress)}%`;
+                    }
+                }, 300);
+            }
+
+            function hideDownloadModal() {
+                downloadModal.classList.remove('visible');
+                if(downloadInterval) clearInterval(downloadInterval);
+            }
+
+            document.body.addEventListener('click', function(event) {
+                if (event.target && event.target.classList.contains('download-btn')) {
+                    const toolName = event.target.getAttribute('data-tool-name');
+                    showDownloadModal(toolName);
+                }
+            });
+
+            closeModalBtn.addEventListener('click', hideDownloadModal);
+            downloadModal.addEventListener('click', (event) => {
+                if (event.target === downloadModal) hideDownloadModal();
+            });
+
+            // --- INITIALIZE WEBSITE ---
+            populateCategories();
+            populateTools(); // Initially show all tools and fetch data
+            categoryGrid.querySelector('.category-card[data-category="Show All"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>
