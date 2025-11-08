@@ -1,0 +1,33 @@
+{
+  "name": "ai-tool-hub",
+  "version": "1.0.0",
+  "description": "AI Tool Hub - Scraper and API for AI tools",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "scrape": "node scraper.js",
+    "dev": "nodemon index.js",
+    "build": "echo 'Build completed successfully'",
+    "test": "echo 'No tests specified yet'"
+  },
+  "keywords": [
+    "ai",
+    "tools",
+    "scraper",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "firebase-admin": "^11.11.0",
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
